@@ -608,6 +608,31 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
   .py-status{margin-left:0;width:100%;text-align:left}
 }
 @media print{.py-actions,.py-examples{display:none!important}.py-code{max-height:none}}
+
+/* Blog (Hashnode) */
+.blog-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}
+.blog-search{flex:1 1 260px;min-height:48px;padding:12px 16px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.98rem}
+.blog-search::placeholder{color:var(--muted)}
+.blog-status{color:var(--muted);font-size:.9rem;font-weight:500}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.blog-grid{grid-template-columns:1fr}}
+.blog-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.blog-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--primary) 48%,var(--line))}
+.blog-card[hidden]{display:none}
+.blog-cover{display:block;aspect-ratio:16/9;background:linear-gradient(135deg,var(--teal-bg),var(--amber-bg));overflow:hidden}
+.blog-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-cover-fallback{width:100%;height:100%;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:2.4rem;color:var(--teal-strong)}
+.blog-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.blog-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.blog-body h3{font-size:1.06rem;line-height:1.35}
+.blog-body h3 a{color:var(--ink);text-decoration:none}
+.blog-body h3 a:hover{color:var(--teal-strong)}
+.blog-body>p:not(.blog-meta){color:var(--muted);font-size:.94rem;flex:1}
+.blog-read{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.blog-empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);background:var(--card)}
+.blog-empty[hidden]{display:none}
+@media print{.blog-tools{display:none!important}}
 </style>
 </head>
 <body>
@@ -629,7 +654,8 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
       <a class="nav-extra" href="#workflow">Workflow</a>
       <a href="#experience">Experience</a>
       <a class="nav-extra" href="#education">Education</a>
-      <a class="nav-extra" href="#faq">FAQ</a>
+      <a href="#blog">Blog</a>
+        <a class="nav-extra" href="#faq">FAQ</a>
       <a class="nav-cta" href="#contact">Hire / Assign a task</a>
     </nav>
     <div class="nav-controls">
@@ -726,10 +752,15 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
               Download résumé (PDF)
             </a>
+            <a class="btn btn-ghost" href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener" aria-label="Read Lateef Ahmad Adisa's blog on Hashnode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+              Read my blog on Hashnode
+            </a>
           </div>
           <div class="social-row" aria-label="Profiles and proof of work">
             <a href="https://github.com/LateefAhmad53" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub · LateefAhmad53</a>
             <a href="https://53codesarena.com" target="_blank" rel="noopener">53CodesArena ↗</a>
+            <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Hashnode blog ↗</a>
             <a href="https://x.com/LateefA08342120" target="_blank" rel="noopener">X · @LateefA08342120</a>
           </div>
           <div class="hero-meta">
@@ -761,7 +792,7 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
       <div class="quick">
         <div class="quick-card reveal"><b>Best-fit tasks</b><span>Code evaluation &amp; review, LLM/RLHF ranking, image comparison, image &amp; video annotation, dataset QA, transcript correction, and Python automation &amp; web scraping.</span></div>
         <div class="quick-card reveal"><b>Availability</b><span>Open to remote AI/ML projects from Lagos, Nigeria (WAT, UTC+1) — async-friendly, platform, contract and direct engagements.</span></div>
-        <div class="quick-card reveal"><b>Proof of work</b><span>Code on <a href="https://github.com/LateefAhmad53" target="_blank" rel="noopener">GitHub</a>, company site at <a href="https://53codesarena.com" target="_blank" rel="noopener">53CodesArena</a>, and the interactive evaluation lab below.</span></div>
+        <div class="quick-card reveal"><b>Proof of work</b><span>Code on <a href="https://github.com/LateefAhmad53" target="_blank" rel="noopener">GitHub</a>, company site at <a href="https://53codesarena.com" target="_blank" rel="noopener">53CodesArena</a>, technical writing on <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Hashnode</a>, and the interactive evaluation lab below.</span></div>
       </div>
     </div>
   </div>
@@ -1222,6 +1253,128 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
   </section>
 
   <!-- FAQ -->
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Technical writing · Hashnode</p>
+        <h2>Blog — Python, AI evaluation &amp; building software</h2>
+        <p>Practical tutorials and lessons from my work, published on <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">53codesarena.hashnode.dev</a>. New articles appear here automatically when I post them on Hashnode.</p>
+      </div>
+      <div class="blog-tools">
+        <input class="blog-search" id="blog-search" type="search" placeholder="Search articles — try Python, LLM, Django…" aria-label="Search blog articles">
+        <a class="btn btn-ghost" href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Visit Hashnode blog ↗</a>
+        <span class="blog-status" id="blog-status" role="status" aria-live="polite">Showing published articles…</span>
+      </div>
+      <div class="blog-grid" id="blog-grid">
+        <article class="blog-card reveal" data-blog-card data-search="ai demos are easy; ai releases need evaluation gates a convincing demo proves a model can answer. it does not prove your product should ship. artificial intelligence · llm · quality assurance">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/ai-demos-are-easy-ai-releases-need-evaluation-gates" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/8ebb274f-0366-4ac5-8333-9a071398ea11.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span>Artificial Intelligence · LLM · Quality Assurance</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/ai-demos-are-easy-ai-releases-need-evaluation-gates" target="_blank" rel="noopener">AI Demos Are Easy; AI Releases Need Evaluation Gates</a></h3>
+            <p>A convincing demo proves a model can answer. It does not prove your product should ship.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/ai-demos-are-easy-ai-releases-need-evaluation-gates" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="django permissions in practice: why authenticated users still get 403, and how to test it authentication answers “who are you?” — permissions answer “may you do this?” confusing the two is where most 403 bugs live. django · python · testing · apis">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/django-permissions-in-practice-why-authenticated-users-still-get-403-and-how-to-test-it" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/61847a18-04ba-4c04-8a7a-14a8a5d840e4.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span>Django · Python · Testing · APIs</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/django-permissions-in-practice-why-authenticated-users-still-get-403-and-how-to-test-it" target="_blank" rel="noopener">Django Permissions in Practice: Why Authenticated Users Still Get 403, and How to Test It</a></h3>
+            <p>Authentication answers “who are you?” — permissions answer “may you do this?” Confusing the two is where most 403 bugs live.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/django-permissions-in-practice-why-authenticated-users-still-get-403-and-how-to-test-it" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="how to evaluate llm outputs before release: a python qa harness with golden datasets, rubric scoring, and ci regression checks a small, dependency-light way to catch quiet prompt and model regressions before your users do. python · llm · testing · quality assurance">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/how-to-evaluate-llm-outputs-before-release-a-python-qa-harness-with-golden-datasets-rubric-scoring-and-ci-regression-checks" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/b75e95c9-3dba-4f72-bc73-44f1aea520db.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span>Python · LLM · Testing · Quality Assurance</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/how-to-evaluate-llm-outputs-before-release-a-python-qa-harness-with-golden-datasets-rubric-scoring-and-ci-regression-checks" target="_blank" rel="noopener">How to Evaluate LLM Outputs Before Release: A Python QA Harness with Golden Datasets, Rubric Scoring, and CI Regression Checks</a></h3>
+            <p>A small, dependency-light way to catch quiet prompt and model regressions before your users do.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/how-to-evaluate-llm-outputs-before-release-a-python-qa-harness-with-golden-datasets-rubric-scoring-and-ci-regression-checks" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="how to structure a javascript technical proposal how to structure a javascript technical proposal clients can approve: summary, scope, methodology, specification, timeline, risks, costs, evaluation. javascript · technical writing · freelancing">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/javascript-technical-proposal" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/8e5902b2-5360-40a3-bdb8-5b42f8c81a8e.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2024-10-19">Oct 19, 2024</time><span>JavaScript · Technical writing · Freelancing</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/javascript-technical-proposal" target="_blank" rel="noopener">How to Structure a JavaScript Technical Proposal</a></h3>
+            <p>How to structure a JavaScript technical proposal clients can approve: summary, scope, methodology, specification, timeline, risks, costs, evaluation.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/javascript-technical-proposal" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="python data types explained: int, str, float and bool with examples python data types explained with examples: int, str, float and bool. python · programming basics">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/python-data-types-a-beginner-s-guide-to-int-str-float-and-bool" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/4042dff7-f51c-4859-bd2c-694b6131ca44.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-10-12">Oct 12, 2023</time><span>Python · Programming basics</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/python-data-types-a-beginner-s-guide-to-int-str-float-and-bool" target="_blank" rel="noopener">Python Data Types Explained: int, str, float and bool with Examples</a></h3>
+            <p>Python data types explained with examples: int, str, float and bool.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/python-data-types-a-beginner-s-guide-to-int-str-float-and-bool" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="how to become a successful software engineer in 2026: skills, projects and career habits become a successful software engineer: education, projects, continuous learning, networking and career habits that work. career · software engineering">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/how-to-become-a-successful-software-engineer-a-practical-guide" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/8adb264f-29df-4c65-81e7-8abcee402435.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-10-12">Oct 12, 2023</time><span>Career · Software Engineering</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/how-to-become-a-successful-software-engineer-a-practical-guide" target="_blank" rel="noopener">How to Become a Successful Software Engineer in 2026: Skills, Projects and Career Habits</a></h3>
+            <p>Become a successful software engineer: education, projects, continuous learning, networking and career habits that work.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/how-to-become-a-successful-software-engineer-a-practical-guide" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="web development basics for beginners: html, css, javascript, frameworks and deployment web development basics: html, css, javascript, frameworks, responsive design, hosting, testing and deployment. web development · html · css · javascript">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/the-basics-of-web-development-a-comprehensive-guide-for-beginners" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/3a5388d5-94e6-4b92-9ffc-cdb7c79adc62.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-10-12">Oct 12, 2023</time><span>Web Development · HTML · CSS · JavaScript</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/the-basics-of-web-development-a-comprehensive-guide-for-beginners" target="_blank" rel="noopener">Web Development Basics for Beginners: HTML, CSS, JavaScript, Frameworks and Deployment</a></h3>
+            <p>Web development basics: HTML, CSS, JavaScript, frameworks, responsive design, hosting, testing and deployment.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/the-basics-of-web-development-a-comprehensive-guide-for-beginners" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="python modules explained: importing, creating and organising your code python modules explained: import math, random, datetime, os, sys, json, re, csv and requests with runnable examples, then create your own module. python · programming basics">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/python-modules-explained-importing-creating-and-organising-your-code" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/1fba1f46-c728-40eb-a35b-2a6bc438cd0c.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-10-12">Oct 12, 2023</time><span>Python · Programming basics</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/python-modules-explained-importing-creating-and-organising-your-code" target="_blank" rel="noopener">Python Modules Explained: Importing, Creating and Organising Your Code</a></h3>
+            <p>Python modules explained: import math, random, datetime, os, sys, json, re, csv and requests with runnable examples, then create your own module.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/python-modules-explained-importing-creating-and-organising-your-code" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="python variables explained: naming, scope, mutability and unpacking learn python variables: naming, assignment, scope, mutability, type conversion, augmented assignment and unpacking. python · programming basics">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/introduction-to-python-variables" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/20cf48af-c369-446e-ab4c-33a5ab57f3aa.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-08-31">Aug 31, 2023</time><span>Python · Programming basics</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/introduction-to-python-variables" target="_blank" rel="noopener">Python Variables Explained: Naming, Scope, Mutability and Unpacking</a></h3>
+            <p>Learn Python variables: naming, assignment, scope, mutability, type conversion, augmented assignment and unpacking.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/introduction-to-python-variables" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="python programming language for beginners: syntax, data types, functions and oop learn python for beginners: syntax, data types, control flow, functions, modules, oop and real-world applications. python · software development">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/python-programming-language" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://cdn.hashnode.com/uploads/covers/637dcb009710bcce88a004f9/87fd7c7d-9e40-42f8-839d-1469b9620d74.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-08-30">Aug 30, 2023</time><span>Python · Software development</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/python-programming-language" target="_blank" rel="noopener">Python Programming Language for Beginners: Syntax, Data Types, Functions and OOP</a></h3>
+            <p>Learn Python for beginners: syntax, data types, control flow, functions, modules, OOP and real-world applications.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/python-programming-language" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="blog-card reveal" data-blog-card data-search="my career networking from self-taught developer to ai/ml specialist and technical writer. career · networking">
+          <a class="blog-cover" href="https://53codesarena.hashnode.dev/my-career-networking" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="blog-cover-fallback" aria-hidden="true">53</span></a>
+          <div class="blog-body">
+            <p class="blog-meta"><time datetime="2023-05-06">May 6, 2023</time><span>Career · Networking</span></p>
+            <h3><a href="https://53codesarena.hashnode.dev/my-career-networking" target="_blank" rel="noopener">My Career Networking</a></h3>
+            <p>From self-taught developer to AI/ML specialist and technical writer.</p>
+            <a class="blog-read" href="https://53codesarena.hashnode.dev/my-career-networking" target="_blank" rel="noopener">Read article on Hashnode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="blog-empty" id="blog-empty" hidden>
+        <p>No articles match your search. <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Browse all articles on Hashnode ↗</a></p>
+      </div>
+      <noscript><p class="blog-status" style="margin-top:16px">All articles above are also on <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Hashnode</a>; enable JavaScript for automatic updates and search.</p></noscript>
+    </div>
+  </section>
+
   <section class="alt" id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -1261,6 +1414,7 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
           <button class="btn btn-outline" type="button" data-copy-email>Copy email</button>
           <button class="btn btn-outline" type="button" data-copy-link>Copy portfolio link</button>
           <a class="btn btn-outline" href="#" download="Lateef-Ahmad-Adisa-Resume.pdf" data-download-resume aria-label="Download Lateef Ahmad Adisa résumé as PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download résumé (PDF)</a>
+          <a class="btn btn-outline" href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Read my blog on Hashnode ↗</a>
           <a class="btn btn-outline" href="https://53codesarena.com" target="_blank" rel="noopener">53CodesArena ↗</a>
           <a class="btn btn-outline" href="https://x.com/LateefA08342120" target="_blank" rel="noopener">X · @LateefA08342120</a>
         </div>
@@ -1272,6 +1426,7 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
           <a href="https://wa.me/2347082863391?text=Hello%20Lateef%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20AI%20training%20or%20software%20development%20opportunity." target="_blank" rel="noopener">WhatsApp: +234 708 286 3391</a>
           <a href="https://github.com/LateefAhmad53" target="_blank" rel="noopener">github.com/LateefAhmad53</a>
           <a href="https://53codesarena.com" target="_blank" rel="noopener">53codesarena.com</a>
+          <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">53codesarena.hashnode.dev</a>
         </div>
       </div>
     </div>
@@ -1288,6 +1443,7 @@ input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-r
       <a href="https://github.com/LateefAhmad53" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/lateef-ahmad" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://53codesarena.com" target="_blank" rel="noopener">53CodesArena</a>
+      <a href="https://53codesarena.hashnode.dev/" target="_blank" rel="noopener">Hashnode blog</a>
       <a href="https://x.com/LateefA08342120" target="_blank" rel="noopener">X</a>
       <a href="#top">Back to top ↑</a>
     </nav>
@@ -2359,6 +2515,173 @@ print("negatives), which is what recall penalises.")` }
   runBtn.addEventListener("click", runCode);
 
   loadExample("rubric");
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var RSS_URL = "https://53codesarena.hashnode.dev/rss.xml";
+  var BLOG_URL = "https://53codesarena.hashnode.dev/";
+  var grid = document.getElementById("blog-grid");
+  var status = document.getElementById("blog-status");
+  var search = document.getElementById("blog-search");
+  var empty = document.getElementById("blog-empty");
+  if (!grid) return;
+
+  function cleanText(s){
+    var d = document.createElement("div");
+    d.innerHTML = String(s || "");
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function safeUrl(u, hosts){
+    try {
+      var url = new URL(String(u || ""));
+      if (url.protocol !== "https:") return "";
+      if (hosts && hosts.indexOf(url.hostname) === -1) return "";
+      return url.href;
+    } catch (e) { return ""; }
+  }
+  function fmtDate(d){
+    if (!d || isNaN(d)) return "";
+    return d.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"});
+  }
+  function staticArticles(){
+    return Array.prototype.map.call(grid.querySelectorAll("[data-blog-card]"), function(card){
+      var titleLink = card.querySelector("h3 a");
+      var time = card.querySelector("time");
+      var img = card.querySelector(".blog-cover img");
+      var ps = card.querySelectorAll(".blog-body > p");
+      return {
+        title: titleLink ? titleLink.textContent.trim() : "",
+        link: titleLink ? titleLink.href : BLOG_URL,
+        date: time ? new Date(time.getAttribute("datetime") + "T00:00:00Z") : null,
+        description: ps.length > 1 ? ps[1].textContent.trim() : "",
+        cover: img ? img.src : "",
+        tags: card.querySelector(".blog-meta span") ? card.querySelector(".blog-meta span").textContent.trim() : ""
+      };
+    });
+  }
+  function render(list){
+    grid.textContent = "";
+    list.forEach(function(a){
+      var card = document.createElement("article");
+      card.className = "blog-card";
+      card.setAttribute("data-blog-card", "");
+      card.setAttribute("data-search", (a.title + " " + a.description + " " + a.tags).toLowerCase());
+      var cover = document.createElement("a");
+      cover.className = "blog-cover"; cover.href = a.link; cover.target = "_blank"; cover.rel = "noopener";
+      cover.setAttribute("tabindex", "-1"); cover.setAttribute("aria-hidden", "true");
+      if (a.cover) {
+        var img = document.createElement("img");
+        img.src = a.cover; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+        cover.appendChild(img);
+      } else {
+        var fb = document.createElement("span");
+        fb.className = "blog-cover-fallback"; fb.textContent = "53";
+        cover.appendChild(fb);
+      }
+      var body = document.createElement("div"); body.className = "blog-body";
+      var meta = document.createElement("p"); meta.className = "blog-meta";
+      if (a.date && !isNaN(a.date)) {
+        var time = document.createElement("time");
+        time.dateTime = a.date.toISOString().slice(0, 10);
+        time.textContent = fmtDate(a.date);
+        meta.appendChild(time);
+      }
+      if (a.tags) { var tg = document.createElement("span"); tg.textContent = a.tags; meta.appendChild(tg); }
+      var h = document.createElement("h3");
+      var hl = document.createElement("a");
+      hl.href = a.link; hl.target = "_blank"; hl.rel = "noopener"; hl.textContent = a.title;
+      h.appendChild(hl);
+      var desc = document.createElement("p"); desc.textContent = a.description;
+      var read = document.createElement("a");
+      read.className = "blog-read"; read.href = a.link; read.target = "_blank"; read.rel = "noopener";
+      read.textContent = "Read article on Hashnode \u2197";
+      body.appendChild(meta); body.appendChild(h); body.appendChild(desc); body.appendChild(read);
+      card.appendChild(cover); card.appendChild(body);
+      grid.appendChild(card);
+    });
+    applySearch();
+  }
+  function applySearch(){
+    var q = search ? search.value.trim().toLowerCase() : "";
+    var visible = 0;
+    grid.querySelectorAll("[data-blog-card]").forEach(function(card){
+      var show = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (empty) empty.hidden = visible !== 0;
+  }
+  if (search) search.addEventListener("input", applySearch);
+
+  function merge(live){
+    var byLink = {};
+    staticArticles().concat(live).forEach(function(a){
+      if (!a.title || !a.link) return;
+      var prev = byLink[a.link];
+      if (!prev || (a.cover && !prev.cover) || (a.description && a.description.length > prev.description.length)) byLink[a.link] = a;
+    });
+    return Object.keys(byLink).map(function(k){ return byLink[k]; })
+      .sort(function(x, y){ return (y.date || 0) - (x.date || 0); });
+  }
+  function parseXml(text){
+    var doc = new DOMParser().parseFromString(text, "text/xml");
+    if (doc.querySelector("parsererror")) throw new Error("bad feed");
+    return Array.prototype.map.call(doc.querySelectorAll("item"), function(item){
+      function txt(tag){ var el = item.getElementsByTagName(tag)[0]; return el ? el.textContent.trim() : ""; }
+      var enclosure = item.getElementsByTagName("enclosure")[0];
+      var cats = Array.prototype.map.call(item.getElementsByTagName("category"), function(c){ return c.textContent.trim(); });
+      return {
+        title: cleanText(txt("title")),
+        link: safeUrl(txt("link"), ["53codesarena.hashnode.dev"]),
+        date: new Date(txt("pubDate")),
+        description: cleanText(txt("description")).slice(0, 220),
+        cover: safeUrl(enclosure ? enclosure.getAttribute("url") : "", ["cdn.hashnode.com"]),
+        tags: cats.slice(0, 3).join(" \u00b7 ")
+      };
+    }).filter(function(a){ return a.title && a.link; });
+  }
+  function parseJson(data){
+    if (!data || data.status !== "ok" || !Array.isArray(data.items)) throw new Error("bad proxy feed");
+    return data.items.map(function(item){
+      return {
+        title: cleanText(item.title),
+        link: safeUrl(item.link, ["53codesarena.hashnode.dev"]),
+        date: new Date(String(item.pubDate || "").replace(" ", "T") + "Z"),
+        description: cleanText(item.description).slice(0, 220),
+        cover: safeUrl((item.enclosure && item.enclosure.link) || item.thumbnail || "", ["cdn.hashnode.com"]),
+        tags: (item.categories || []).slice(0, 3).join(" \u00b7 ")
+      };
+    }).filter(function(a){ return a.title && a.link; });
+  }
+  function fetchWithTimeout(url, ms){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? {signal: ctrl.signal} : {}).then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r;
+    });
+  }
+  status.textContent = "Checking Hashnode for the latest articles\u2026";
+  fetchWithTimeout(RSS_URL, 8000)
+    .then(function(r){ return r.text(); })
+    .then(function(text){ return parseXml(text); })
+    .catch(function(){
+      return fetchWithTimeout("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(RSS_URL), 10000)
+        .then(function(r){ return r.json(); })
+        .then(parseJson);
+    })
+    .then(function(live){
+      if (!live.length) throw new Error("empty feed");
+      render(merge(live));
+      status.textContent = "Latest articles loaded from Hashnode \u2014 new posts appear here automatically.";
+    })
+    .catch(function(){
+      status.textContent = "Showing published articles. If the live feed is unavailable, read everything on Hashnode.";
+    });
 })();
 </script>
 </body>
